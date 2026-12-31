@@ -531,22 +531,22 @@ function connectRoom() { // tiếng vang nhẹ như trong phòng
 }
 /* ---------- Tiếng pháo hoa ---------- */
 let booms, lastBoom = 0, lastWhoosh = 0;
-// Dựng một tiếng nổ: tiếng đanh, thân trầm tối dần, lách tách, rồi dội lại giữa các toà nhà
+// Dựng một tiếng "bụp" êm từ xa: thân trầm tối dần, lách tách nhẹ, rồi dội lại giữa các toà nhà
 function makeBoom(rate, crackly) {
   const n = Math.floor(rate * 3.4), dry = new Float32Array(n), wet = new Float32Array(n);
   const size = rand(.8, 1.25), noise = () => Math.random() * 2 - 1;
   let a = 0, b = 0, phase = 0;
   for (let i = 0; i < n; i++) {
     const t = i / rate;
-    const cut = 130 + 2600 * Math.exp(-t * 16 / size), k = 1 - Math.exp(-6.283 * cut / rate); // càng về sau càng trầm
+    const cut = 110 + 650 * Math.exp(-t * 14 / size), k = 1 - Math.exp(-6.283 * cut / rate); // càng về sau càng trầm
     a += k * (noise() - a); b += k * (a - b);
     phase += 6.283 * (36 + 60 * Math.exp(-t * 14)) / rate;
-    const body = b * 5 * Math.exp(-t * 4.6 / size) * Math.min(1, t * 900);
-    const thump = Math.sin(phase) * .75 * Math.exp(-t * 7 / size) * Math.min(1, t * 400);
-    dry[i] = Math.tanh((noise() * .8 * Math.exp(-t * 190) + body + thump) * 1.7) * .8;
+    const body = b * 5 * Math.exp(-t * 4.6 / size) * Math.min(1, t * 60);
+    const thump = Math.sin(phase) * .75 * Math.exp(-t * 7 / size) * Math.min(1, t * 60);
+    dry[i] = Math.tanh(body + thump * .8) * .8;
   }
   if (crackly) for (let j = 0; j < 150; j++) {                         // mỗi hạt lửa là một tiếng nổ tí hon
-    const at = Math.floor(rate * (.28 + 1.7 * Math.random() ** 1.5)), v = .02 + .15 * Math.random() ** 3, decay = rand(700, 2600);
+    const at = Math.floor(rate * (.28 + 1.7 * Math.random() ** 1.5)), v = .02 + .1 * Math.random() ** 3, decay = rand(700, 2600);
     let low = 0; const soft = rand(.35, .9);
     for (let i = 0; i < rate * .009 && at + i < n; i++) { low += soft * (noise() - low); dry[at + i] += low * v * Math.exp(-i / rate * decay); }
   }
@@ -567,19 +567,19 @@ function playSound(data, volume, t, x) {
 function boom(x) {
   if (!playing || !booms || audio.currentTime - lastBoom < .1) return;
   lastBoom = audio.currentTime;
-  playSound(pick(booms), rand(.4, .7), lastBoom + rand(.04, .14), x);  // âm thanh tới sau ánh sáng
+  playSound(pick(booms), rand(.1, .17), lastBoom + rand(.06, .16), x);  // âm thanh tới sau ánh sáng
 }
 function whoosh() { // tiếng gió rất nhẹ khi quả pháo bay lên
   if (!playing || audio.currentTime - lastWhoosh < .25) return;
   const t = lastWhoosh = audio.currentTime, src = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
   src.buffer = airNoise; f.type = 'bandpass'; f.Q.value = 1.4;
   f.frequency.setValueAtTime(500, t); f.frequency.exponentialRampToValueAtTime(1500, t + .6);
-  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.035, t + .15); g.gain.exponentialRampToValueAtTime(.0001, t + .7);
+  g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.01, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + .7);
   src.connect(f).connect(g).connect(master); src.start(t); src.stop(t + .75);
 }
 let airNoise, master;
 function prepareFireworks() {
-  master = audio.createDynamicsCompressor(); master.connect(audio.destination); // chống rè khi nổ dồn dập
+  master = audio.createGain(); master.gain.value = 1; master.connect(audio.destination); // âm lượng chung của pháo hoa
   const wrap = d => { const b = audio.createBuffer(1, d.length, audio.sampleRate); b.getChannelData(0).set(d); return b; };
   airNoise = wrap(Float32Array.from({ length: audio.sampleRate }, () => Math.random() * 2 - 1));
   booms = [makeBoom(audio.sampleRate, true)].map(wrap);
