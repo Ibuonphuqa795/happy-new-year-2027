@@ -66,42 +66,41 @@
 
 <main>
   <p id="count"></p>
-  <h1>Quỳnh Bếuu ơi, thương em nhất trên đời!</h1>
-  <p id="wish" aria-live="polite">Cả Sài Gòn đêm nay lên đèn vì em. Chạm vào bầu trời đi, mỗi trái tim nở ra là một lời muốn nói với em.</p>
+  <h1>Quỳnh Bếuu ơi, anh thương em nhất trên đời!</h1>
+  <p id="wish" aria-live="polite">Em chạm vào bầu trời thử đi! Mỗi trái tim nở ra là một điều anh muốn nói với em.</p>
   <div class="row">
-    <button id="open">Mở thư tình</button>
+    <button id="open">Mở thư của anh</button>
     <button id="show">Thắp sáng tên em</button>
   </div>
 </main>
 
 <dialog id="letter" aria-labelledby="hello">
-  <h2 id="hello">Quỳnh Bếuu yêu thương,</h2>
-  <p>Đêm nay Sài Gòn có hàng triệu ngọn đèn, vậy mà nhìn đi đâu cũng chỉ thấy em. Thành phố này đẹp lắm, nhưng nó chỉ thật sự đẹp từ ngày có em ở trong đó.</p>
-  <p>Cảm ơn em vì đã xuất hiện. Cảm ơn nụ cười của em, thứ có thể cứu cả một ngày tệ nhất. Cảm ơn em vì chỉ cần là chính em thôi, đã đủ làm một trái tim đập loạn lên rồi.</p>
-  <p>Năm 2027, chúc em được yêu thật nhiều, được chiều thật nhiều, được cười đến đau cả bụng. Chúc mọi giấc mơ em ấp ủ đều tìm được đường về với em. Còn những ngày mưa, những lúc mệt, những khi muốn khóc, em đừng ôm một mình nhé. Luôn có một vòng tay để dành riêng cho em.</p>
-  <p>Mà vui nhất là mùng 2 tháng 1 này, mình xách ba lô lên và đi cùng nhau! Đi đâu cũng được, lạc đường cũng được, miễn là quay sang bên cạnh vẫn thấy em. Chuyến đi đầu tiên của năm mới, và mong là chuyến đầu tiên trong cả trăm chuyến của tụi mình.</p>
-  <p>Nếu pháo hoa đêm nay cho một điều ước, thì điều ước ấy là em. Năm sau vẫn là em. Mười năm nữa, khi tóc đã khác và thành phố đã khác, vẫn là em.</p>
-  <p>Chúc mừng năm mới, người đẹp nhất Sài Gòn!</p>
-  <p class="sign">Từ người thương em nhất trên đời</p>
-  <button id="close">Cất thư vào tim</button>
+  <h2 id="hello">Quỳnh Bếuu của anh ơi,</h2>
+  <p>Anh định viết một lá thư thật ngầu, mà cứ nghĩ tới em là lại ngồi cười một mình, nên thôi, anh viết thật lòng vậy nha.</p>
+  <p>Cảm ơn em vì một năm qua đã ở cạnh anh. Cảm ơn em vì những lần cười tít mắt, cả những lần dỗi nữa. Em dỗi cũng dễ thương, nhưng mà em cười thì anh thích hơn nhiều!</p>
+  <p>Mùng 2 này tụi mình lại xách ba lô đi chơi nữa rồi. Đi với em bao nhiêu chuyến anh cũng vẫn háo hức như lần đầu. Em cứ lo xinh đẹp với ăn ngon thôi, còn xách đồ, chụp hình, dỗ em lúc đói bụng, để anh lo hết!</p>
+  <p>Năm 2027, anh chúc em ngủ ngon, ăn ngon, ít lo, nhiều vui. Hôm nào mệt thì chạy qua đây anh ôm một cái. Hôm nào vui thì cũng chạy qua đây, anh cũng ôm một cái luôn.</p>
+  <p>Anh không giỏi nói lời hay ý đẹp đâu, anh chỉ biết là anh thương em nhiều lắm. Năm cũ thương, năm mới thương hơn, năm sau nữa chắc phải kiếm thêm chỗ để chứa.</p>
+  <p>Chúc mừng năm mới, em bé của anh! Nắm tay anh đi tiếp nha?</p>
+  <p class="sign">Thương em nhiều thiệt nhiều,<br>Anh của em</p>
+  <button id="close">Dạ, em cũng thương anh</button>
 </dialog>
 
 <script>
 // Sửa tên và lời chúc ở đây
 const NAME = 'Quỳnh Bếuu';
 const WISHES = [
-  'Sài Gòn có hàng triệu ngọn đèn, nhưng chỉ có một người làm cả thành phố bừng sáng. Người đó là em!',
-  'Yêu nụ cười của em, yêu giọng nói của em, yêu cả lúc em giận. Yêu hết, không chừa lại chút nào!',
-  'Nếu mỗi lần nhớ em là một quả pháo hoa, thì đêm nào Sài Gòn cũng là giao thừa.',
-  'Năm mới chỉ tham lam một điều: được nắm tay em đi qua hết mọi con đường của thành phố này.',
-  'Em không cần ước trên sao băng đâu. Em muốn gì cứ nói, có một người sẽ chạy đi tìm về cho em.',
-  'Người ta đón năm mới bằng đếm ngược. Còn ở đây, năm mới bắt đầu khi em cười.',
-  'Landmark 81 cao đến mấy cũng không cao bằng niềm hạnh phúc khi được em gọi tên.',
-  'Mùng 2 này mình đi du lịch rồi em ơi! Cảnh có đẹp đến mấy thì cũng chỉ ngắm em thôi.',
-  'Vali năm mới đã xếp xong: một ít quần áo, còn lại toàn là thương em.',
-  'Được làm người yêu của em là danh hiệu tự hào nhất năm cũ, và xin giữ luôn cho mọi năm sau.',
-  'Gặp em là điều may mắn nhất. Giữ được em là điều sẽ cố gắng cả đời!',
-  'Cưng em năm 2027, thương em năm 2028, và say em đến tận năm cuối cùng của cuộc đời.'
+  'Sài Gòn bao nhiêu là đèn, mà anh thấy em là sáng nhất luôn á!',
+  'Năm mới anh không xin gì nhiều, xin em cho anh nắm tay hoài là được.',
+  'Mùng 2 đi chơi nha em! Cảnh đẹp thì em ngắm, còn anh ngắm em.',
+  'Vali của anh xếp xong rồi: hai bộ đồ, một cục sạc, còn lại toàn là thương em.',
+  'Lại sắp được đi chơi với em rồi. Đi bao nhiêu lần anh vẫn thấy chưa đủ!',
+  'Em bé cười cái coi! Đó, vậy là năm mới của anh bắt đầu rồi.',
+  'Chúc em ăn hoài không mập. Mà lỡ mập thì anh thương nhiều hơn, có thêm chỗ để thương mà.',
+  'Năm 2027 em cứ dỗi thoải mái, anh hứa dỗ tới khi nào em cười thì thôi.',
+  'Pháo hoa đẹp thiệt, nhưng anh lỡ nhìn qua em mất rồi.',
+  'Anh thương em. Anh nói lại lần nữa cho chắc nè: anh thương em nhiều lắm!',
+  'Trái tim này của anh, em giữ giùm nha. Khỏi trả lại cũng được.'
 ];
 const NEW_YEAR = new Date(2027, 0, 1);
 const TRIP = new Date(2027, 0, 2); // ngày đi du lịch cùng nhau
@@ -329,9 +328,9 @@ function tick() {
   if (s > 0) {
     const p = n => String(n).padStart(2, '0'), days = Math.floor(s / 86400);
     $('count').textContent = 'Còn ' + (days ? days + ' ngày ' : '') +
-      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(p).join(':') + ' là sang năm mới cùng em';
+      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(p).join(':') + ' là sang năm mới với anh';
   } else {
-    $('count').textContent = 'Chúc mừng năm mới 2027, người yêu ơi!' +
+    $('count').textContent = 'Chúc mừng năm mới 2027, em bé của anh!' +
       (Date.now() < TRIP ? ' Mai mình đi chơi rồi!' : '');
     if (waiting) { waiting = false; celebrate(); }
   }
