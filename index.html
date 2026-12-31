@@ -4,112 +4,279 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gửi Quỳnh Bếuu, năm mới 2027</title>
-<meta name="description" content="Cả bầu trời pháo hoa này là của em.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap">
+<meta name="description" content="Cả Sài Gòn đêm nay thắp sáng vì em.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; overflow: hidden; background: #071a24; }
-  body { font: 400 17px/1.5 "Bricolage Grotesque", system-ui, sans-serif; color: #f6ead2; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  html, body { height: 100%; overflow: hidden; background: #0e0b26; }
+  body { font: 400 17px/1.55 Lora, Georgia, serif; color: #ffeedd; }
+  canvas { position: fixed; left: 0; top: 0; }
+  #sky { touch-action: none; cursor: pointer; }
+  #river, #couple { pointer-events: none; }
+  #couple { position: fixed; left: 50%; width: 132px; margin-left: -66px; overflow: visible; }
+  #love { animation: beat 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes beat { 50% { transform: scale(1.22) translateY(-2px); } }
   main {
-    position: fixed; inset: auto 0 0; padding: 0 20px calc(24px + env(safe-area-inset-bottom));
-    display: grid; justify-items: center; gap: 14px; text-align: center; pointer-events: none;
+    position: fixed; inset: auto 0 0; padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
+    display: grid; justify-items: center; gap: 8px; text-align: center; pointer-events: none;
   }
-  h1 { font-size: clamp(30px, 7vw, 56px); line-height: 1.12; font-weight: 700; text-wrap: balance; }
-  #count { text-wrap: balance; font-variant-numeric: tabular-nums; color: #ffc65c; }
-  #wish { min-height: 3em; max-width: 30em; text-wrap: balance; }
-  #wish.show { animation: rise .5s ease-out; }
+  h1 { font: 400 clamp(25px, 6.4vw, 44px)/1.4 Pacifico, Lora, cursive; color: #ffb3c4; text-wrap: balance; }
+  #count { font-variant-numeric: tabular-nums; color: #ffd48a; text-wrap: balance; }
+  #wish { min-height: 4.65em; max-width: 34em; font-style: italic; text-wrap: balance; }
+  #wish.show { animation: rise .7s ease-out; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
   .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   button {
-    pointer-events: auto; font: inherit; font-weight: 700; padding: 12px 22px; cursor: pointer;
-    border: 0; border-radius: 10px; background: #d92f2b; color: #fff3d6;
+    pointer-events: auto; font: 600 16px/1.4 Lora, Georgia, serif; padding: 11px 20px; cursor: pointer;
+    border: 0; border-radius: 999px; background: #e8436a; color: #fff;
   }
-  button + button { background: #17394a; color: #f6ead2; }
+  .row button + button { background: #3a2f6b; color: #ffeedd; }
   button:hover { filter: brightness(1.12); }
   button:active { transform: translateY(1px); }
-  button:focus-visible { outline: 3px solid #ffc65c; outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) { #wish.show { animation: none; } }
+  button:focus-visible { outline: 3px solid #ffd48a; outline-offset: 3px; }
+  dialog {
+    margin: auto; width: min(92vw, 560px); max-height: 86vh; overflow: auto; border: 0; border-radius: 6px;
+    padding: 30px 26px; background: #fff4e6; color: #4b2035; box-shadow: 0 20px 70px #0009;
+  }
+  dialog::backdrop { background: #0e0b26b8; }
+  dialog[open] { animation: rise .5s ease-out; }
+  dialog h2 { font: 400 27px/1.5 Pacifico, Lora, cursive; color: #c92b55; }
+  dialog p { margin-top: 13px; }
+  dialog .sign { text-align: right; font-style: italic; }
+  dialog button { display: block; margin: 22px auto 0; }
+  @media (max-width: 480px) { .row { gap: 8px; } .row button { padding: 11px 15px; font-size: 15px; } }
+  @media (prefers-reduced-motion: reduce) { #wish.show, dialog[open], #love { animation: none; } }
 </style>
 </head>
 <body>
-<canvas id="sky" aria-label="Bầu trời đêm, chạm để bắn pháo hoa"></canvas>
+<canvas id="city"></canvas>
+<canvas id="sky" aria-label="Sài Gòn về đêm, chạm vào bầu trời để thả một trái tim"></canvas>
+<canvas id="river"></canvas>
+
+<svg id="couple" viewBox="0 0 132 84" aria-hidden="true">
+  <path id="love" d="M66 14c-3-7-13-6-13 2 0 6 8 10 13 15 5-5 13-9 13-15 0-8-10-9-13-2z" fill="#ff5d7a"/>
+  <g fill="#0a0820" stroke="#ff9eb5" stroke-opacity=".5" stroke-width=".8">
+    <path d="M24 84c0-22 6-31 21-32 14 0 21 9 23 32z"/>
+    <path d="M64 84c1-20 7-28 20-28 14 0 20 9 21 28z"/>
+    <circle cx="51" cy="42" r="10.5"/>
+    <path d="M70 47c0-9 5-14 11-13 8 0 12 6 12 14 0 9 3 15 2 25-7 4-17 4-23 0 1-9-2-17-2-26z"/>
+  </g>
+</svg>
+
 <main>
   <p id="count"></p>
-  <h1>Quỳnh Bếuu ơi, năm mới vẫn thương em nhất</h1>
-  <p id="wish" aria-live="polite">Cả bầu trời này là của em. Em chạm vào đâu, nơi đó nở một trái tim.</p>
+  <h1>Quỳnh Bếuu ơi, thương em nhất trên đời!</h1>
+  <p id="wish" aria-live="polite">Cả Sài Gòn đêm nay lên đèn vì em. Chạm vào bầu trời đi, mỗi trái tim nở ra là một lời muốn nói với em.</p>
   <div class="row">
-    <button id="open">Mở lì xì</button>
+    <button id="open">Mở thư tình</button>
     <button id="show">Thắp sáng tên em</button>
   </div>
 </main>
 
+<dialog id="letter" aria-labelledby="hello">
+  <h2 id="hello">Quỳnh Bếuu yêu thương,</h2>
+  <p>Đêm nay Sài Gòn có hàng triệu ngọn đèn, vậy mà nhìn đi đâu cũng chỉ thấy em. Thành phố này đẹp lắm, nhưng nó chỉ thật sự đẹp từ ngày có em ở trong đó.</p>
+  <p>Cảm ơn em vì đã xuất hiện. Cảm ơn nụ cười của em, thứ có thể cứu cả một ngày tệ nhất. Cảm ơn em vì chỉ cần là chính em thôi, đã đủ làm một trái tim đập loạn lên rồi.</p>
+  <p>Năm 2027, chúc em được yêu thật nhiều, được chiều thật nhiều, được cười đến đau cả bụng. Chúc mọi giấc mơ em ấp ủ đều tìm được đường về với em. Còn những ngày mưa, những lúc mệt, những khi muốn khóc, em đừng ôm một mình nhé. Luôn có một vòng tay để dành riêng cho em.</p>
+  <p>Mà vui nhất là mùng 2 tháng 1 này, mình xách ba lô lên và đi cùng nhau! Đi đâu cũng được, lạc đường cũng được, miễn là quay sang bên cạnh vẫn thấy em. Chuyến đi đầu tiên của năm mới, và mong là chuyến đầu tiên trong cả trăm chuyến của tụi mình.</p>
+  <p>Nếu pháo hoa đêm nay cho một điều ước, thì điều ước ấy là em. Năm sau vẫn là em. Mười năm nữa, khi tóc đã khác và thành phố đã khác, vẫn là em.</p>
+  <p>Chúc mừng năm mới, người đẹp nhất Sài Gòn!</p>
+  <p class="sign">Từ người thương em nhất trên đời</p>
+  <button id="close">Cất thư vào tim</button>
+</dialog>
+
 <script>
-// Sửa lời chúc ở đây
+// Sửa tên và lời chúc ở đây
 const NAME = 'Quỳnh Bếuu';
 const WISHES = [
-  'Pháo hoa chỉ sáng vài giây, còn thương em thì sáng cả năm, cả đời.',
-  'Giữa hàng tỉ người đang đếm ngược đêm nay, chỉ muốn đếm cùng một mình em.',
-  'Điều ước năm mới có đúng hai chữ: Quỳnh Bếuu.',
-  'Năm cũ may mắn nhất là gặp được em. Năm mới chỉ xin được giữ em thật lâu.',
-  'Chúc em một năm thật dịu dàng, và mỗi lần em mệt đều có một bờ vai ở ngay cạnh.',
-  'Nếu được chọn lại từ đầu, vẫn chọn đi qua ngần ấy năm tháng để gặp đúng em.',
-  'Mùa xuân của người ta bắt đầu từ tháng Giêng, mùa xuân ở đây bắt đầu khi em cười.',
-  '2027 này, mình cùng nhau đi thêm một vòng quanh mặt trời nữa nhé, Quỳnh Bếuu?'
+  'Sài Gòn có hàng triệu ngọn đèn, nhưng chỉ có một người làm cả thành phố bừng sáng. Người đó là em!',
+  'Yêu nụ cười của em, yêu giọng nói của em, yêu cả lúc em giận. Yêu hết, không chừa lại chút nào!',
+  'Nếu mỗi lần nhớ em là một quả pháo hoa, thì đêm nào Sài Gòn cũng là giao thừa.',
+  'Năm mới chỉ tham lam một điều: được nắm tay em đi qua hết mọi con đường của thành phố này.',
+  'Em không cần ước trên sao băng đâu. Em muốn gì cứ nói, có một người sẽ chạy đi tìm về cho em.',
+  'Người ta đón năm mới bằng đếm ngược. Còn ở đây, năm mới bắt đầu khi em cười.',
+  'Landmark 81 cao đến mấy cũng không cao bằng niềm hạnh phúc khi được em gọi tên.',
+  'Mùng 2 này mình đi du lịch rồi em ơi! Cảnh có đẹp đến mấy thì cũng chỉ ngắm em thôi.',
+  'Vali năm mới đã xếp xong: một ít quần áo, còn lại toàn là thương em.',
+  'Được làm người yêu của em là danh hiệu tự hào nhất năm cũ, và xin giữ luôn cho mọi năm sau.',
+  'Gặp em là điều may mắn nhất. Giữ được em là điều sẽ cố gắng cả đời!',
+  'Cưng em năm 2027, thương em năm 2028, và say em đến tận năm cuối cùng của cuộc đời.'
 ];
 const NEW_YEAR = new Date(2027, 0, 1);
+const TRIP = new Date(2027, 0, 2); // ngày đi du lịch cùng nhau
 
 const $ = id => document.getElementById(id);
-const canvas = $('sky'), ctx = canvas.getContext('2d');
+const city = $('city'), sky = $('sky'), river = $('river');
+const cx = city.getContext('2d'), ctx = sky.getContext('2d'), rx = river.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COLORS = ['#ff5d7a', '#ff9eb5', '#ffc65c', '#ff7f5c', '#fff3d6'];
+const COLORS = ['#ff5d7a', '#ff9eb5', '#ffd48a', '#ff8f6b', '#fff3d6'];
+const LIGHTS = ['#ffd48a', '#ffe9bd', '#ffb37a', '#ff9eb5'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = list => list[Math.floor(Math.random() * list.length)];
-let W, H, stars = [], rockets = [], sparks = [];
+let W, H, D, water, bank, rockets = [], sparks = [], lanterns = [];
+
+/* ---------- Thành phố ---------- */
+function windows(x, y, w, h, chance, gap = 7) {
+  for (let j = y + 6; j < y + h - 4; j += gap)
+    for (let i = x + 4; i < x + w - 4; i += gap - 1)
+      if (Math.random() < chance) {
+        cx.globalAlpha = rand(.35, .95); cx.fillStyle = pick(LIGHTS); cx.fillRect(i, j, 2.4, 3.2);
+      }
+  cx.globalAlpha = 1;
+}
+function blocks(min, max, color, chance) {
+  for (let x = -10; x < W; ) {
+    const w = rand(22, 50), h = rand(min, max) * water;
+    cx.fillStyle = color; cx.fillRect(x, water - h, w + 1, h);
+    if (Math.random() < .3) cx.fillRect(x + w / 2, water - h - 12, 1.5, 12);
+    windows(x, water - h, w, h, chance);
+    x += w + rand(-2, 5);
+  }
+}
+function glow(x, y, r, color) {
+  const g = cx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color); g.addColorStop(1, 'transparent');
+  cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function landmark81(x, h) {
+  const t = h * .05;
+  glow(x, water - h * .8, h * .5, 'rgba(255,190,130,.28)');
+  [[-3, .5], [3, .56], [-2, .67], [2, .73], [-1, .84], [1, .9], [0, 1]].forEach(([i, k]) => {
+    const l = x + i * t - t / 2, top = water - h * k;
+    const g = cx.createLinearGradient(0, top, 0, water);
+    g.addColorStop(0, '#ffe2ad'); g.addColorStop(.1, '#8d5f86'); g.addColorStop(1, '#2b2454');
+    cx.fillStyle = g; cx.fillRect(l, top, t - .8, h * k);
+    cx.fillStyle = 'rgba(255,226,173,.55)';
+    for (let y = top + 6; y < water; y += 5) cx.fillRect(l + 1.5, y, t - 4, 1.2);
+  });
+  cx.fillStyle = '#ffe9bd'; cx.fillRect(x - 1, water - h * 1.13, 2, h * .14);
+  glow(x, water - h * 1.13, 12, 'rgba(255,120,140,.95)');
+}
+function bitexco(x, h) {
+  const b = h * .13, top = water - h;
+  glow(x, water - h * .7, h * .5, 'rgba(120,170,255,.24)');
+  cx.save(); cx.beginPath();
+  cx.moveTo(x - b * .8, water);
+  cx.bezierCurveTo(x - b * 1.35, water - h * .4, x - b * .9, water - h * .8, x + b * .1, top);
+  cx.bezierCurveTo(x + b * .9, water - h * .75, x + b * 1.3, water - h * .4, x + b * .8, water);
+  cx.closePath();
+  const g = cx.createLinearGradient(x - b, 0, x + b, 0);
+  g.addColorStop(0, '#31407f'); g.addColorStop(.55, '#6f8fd6'); g.addColorStop(1, '#283169');
+  cx.fillStyle = g; cx.fill(); cx.clip();
+  cx.fillStyle = 'rgba(214,232,255,.5)';
+  for (let y = top; y < water; y += 5) cx.fillRect(x - b * 2, y, b * 4, 1.1);
+  cx.restore();
+  // Sân đỗ trực thăng
+  cx.fillStyle = '#dfe9ff'; cx.beginPath();
+  cx.ellipse(x + b * 1.05, water - h * .7, b * .85, b * .17, 0, 0, 7); cx.fill();
+  cx.fillStyle = '#4d62a8'; cx.beginPath();
+  cx.ellipse(x + b * 1.05, water - h * .7 + b * .16, b * .62, b * .13, 0, 0, 7); cx.fill();
+}
+function baSonBridge(x, h) {
+  const span = Math.min(W * .24, 230), deck = water - 9, px = x + h * .16, py = water - h;
+  cx.strokeStyle = 'rgba(255,212,138,.6)'; cx.lineWidth = .8;
+  for (let i = 1; i <= 9; i++) {
+    const k = i / 9, sx = x + (px - x) * (1 - k * .08), sy = py + (1 - k) * h * .45;
+    cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x - span * k, deck); cx.stroke();
+    cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x + span * k * .7, deck); cx.stroke();
+  }
+  cx.strokeStyle = '#fff0d0'; cx.lineWidth = 3.5; cx.lineCap = 'round';
+  cx.beginPath(); cx.moveTo(x, water); cx.lineTo(px, py); cx.stroke();
+  cx.fillStyle = '#4a3a70'; cx.fillRect(x - span * 1.1, deck, span * 2, 4);
+  cx.fillStyle = '#ffd48a';
+  for (let i = -span * 1.1; i < span * .9; i += 9) cx.fillRect(x + i, deck - 1.5, 2, 2);
+}
+function drawCity() {
+  let g = cx.createLinearGradient(0, 0, 0, water);
+  [[0, '#0e0b2b'], [.45, '#2a1a56'], [.75, '#6b2d6e'], [1, '#e0696b']].forEach(s => g.addColorStop(...s));
+  cx.fillStyle = g; cx.fillRect(0, 0, W, water);
+  for (let i = 0; i < 110; i++) {
+    cx.globalAlpha = rand(.25, .9); cx.fillStyle = '#fff3d6';
+    const r = rand(.6, 1.7); cx.fillRect(rand(0, W), rand(0, water * .6), r, r);
+  }
+  cx.globalAlpha = 1;
+  const mx = W * .86, my = Math.max(44, H * .07);
+  glow(mx, my, 90, 'rgba(255,233,189,.4)');
+  cx.fillStyle = '#fff0cf'; cx.beginPath(); cx.arc(mx, my, 19, 0, 7); cx.fill();
+
+  const h = Math.min(water * .56, 380);
+  blocks(.12, .3, '#4a2a66', .12);
+  landmark81(W * .77, h);
+  bitexco(W * .2, h * .8);
+  blocks(.05, .16, '#1d1640', .42);
+  baSonBridge(W * .47, h * .42);
+
+  g = cx.createLinearGradient(0, bank, 0, H);
+  g.addColorStop(0, '#171034'); g.addColorStop(1, '#0a0820');
+  cx.fillStyle = g; cx.fillRect(0, bank, W, H - bank);
+  cx.fillStyle = 'rgba(255,158,181,.45)'; cx.fillRect(0, bank, W, 1);
+}
+
+// Sông Sài Gòn: soi ngược thành phố và pháo hoa, cắt lát để tạo gợn sóng
+function drawRiver(t) {
+  const h = bank - water, slice = 3, stretch = 2.6;
+  rx.globalAlpha = 1; rx.fillStyle = '#1a1140'; rx.fillRect(0, 0, W, h);
+  for (let y = 0; y < h; y += slice) {
+    const src = water - (y + slice) * stretch;
+    if (src < 0) break;
+    const dx = calm ? 0 : Math.sin(y * .35 + t / 480) * (1.5 + y * .05);
+    rx.globalAlpha = .72 - y / h * .4;
+    for (const c of [city, sky]) rx.drawImage(c, 0, src * D, W * D, slice * stretch * D, dx - 6, y, W + 12, slice);
+  }
+  for (const l of lanterns) { // hoa đăng
+    if (!calm) l.x += l.v; if (l.x > W + 20) l.x = -20;
+    const y = l.y * h + Math.sin(t / 700 + l.p) * 1.5, g = rx.createRadialGradient(l.x, y, 0, l.x, y, 17);
+    g.addColorStop(0, 'rgba(255,200,120,.85)'); g.addColorStop(1, 'transparent');
+    rx.globalAlpha = 1; rx.fillStyle = g; rx.fillRect(l.x - 17, y - 17, 34, 34);
+    rx.fillStyle = '#ff7d95'; rx.fillRect(l.x - 5, y + 1, 10, 3);
+    rx.fillStyle = '#fff3d6'; rx.fillRect(l.x - 1.5, y - 4, 3, 5);
+  }
+}
 
 function resize() {
-  const d = Math.min(devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
-  canvas.width = W * d; canvas.height = H * d;
-  ctx.setTransform(d, 0, 0, d, 0, 0);
-  ctx.fillStyle = '#071a24'; ctx.fillRect(0, 0, W, H);
-  stars = Array.from({ length: 90 }, () => [rand(0, W), rand(0, H * .65), rand(.4, 1.3)]);
+  D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  bank = Math.round(Math.max(H * .4, document.querySelector('main').offsetTop));
+  water = Math.round(bank - Math.max(64, H * .13));
+  for (const [c, g, h] of [[city, cx, H], [sky, ctx, H], [river, rx, bank - water]]) {
+    c.width = W * D; c.height = h * D; c.style.width = W + 'px'; c.style.height = h + 'px';
+    g.setTransform(D, 0, 0, D, 0, 0);
+  }
+  river.style.top = water + 'px';
+  $('couple').style.top = bank - 82 + 'px';
+  lanterns = Array.from({ length: Math.round(W / 75) + 2 }, () => ({ x: rand(0, W), y: rand(.2, .88), v: rand(.06, .2), p: rand(0, 6) }));
+  drawCity();
 }
 
+/* ---------- Pháo hoa ---------- */
 function launch(x, y) {
-  rockets.push({ x: x + rand(-30, 30), y: H, tx: x, ty: y, color: pick(COLORS) });
+  rockets.push({ x: x + rand(-25, 25), y: water, tx: x, ty: Math.min(y, water - 50), color: pick(COLORS) });
 }
-
 function burst(x, y, color) {
-  const n = calm ? 30 : 90, power = rand(3, 5.5), second = pick(COLORS);
+  const n = calm ? 40 : 110, power = rand(3, 5.2), second = pick(COLORS);
   for (let i = 0; i < n; i++) {
-    // Đường cong hình trái tim
     const a = i / n * Math.PI * 2, v = power * (i % 5 ? 1 : .55) / 15;
     const hx = 16 * Math.sin(a) ** 3;
     const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
-    sparks.push({ x, y, vx: hx * v, vy: hy * v, life: 1, fade: rand(.011, .02), color: i % 4 ? color : second });
+    sparks.push({ x, y, vx: hx * v, vy: hy * v, life: 1.1, fade: rand(.009, .016), color: i % 4 ? color : second });
   }
-  if (sparks.length > 5000) sparks.splice(0, sparks.length - 5000);
+  if (sparks.length > 6000) sparks.splice(0, sparks.length - 6000);
 }
-
 // Lấy các điểm ảnh của chữ rồi cho tia lửa bay về đúng vị trí
 function writeInSky(text) {
-  sparks = sparks.filter(s => s.tx === undefined); // xoá tên cũ để không bị chồng
-  const c = document.createElement('canvas'), g = c.getContext('2d');
-  const font = '"Bricolage Grotesque", system-ui, sans-serif';
-  g.font = `700 100px ${font}`;
-  const size = Math.min(W * .88 / g.measureText(text).width * 100, H * .26, 200);
-  c.width = W; c.height = Math.ceil(size * 1.6);
-  g.font = `700 ${size}px ${font}`;
-  g.textAlign = 'center'; g.textBaseline = 'middle';
+  sparks = sparks.filter(s => s.tx === undefined);
+  const c = document.createElement('canvas'), g = c.getContext('2d'), font = 'Pacifico, Lora, Georgia, serif';
+  g.font = `100px ${font}`;
+  const size = Math.min(W * .84 / g.measureText(text).width * 100, water * .3, 170);
+  c.width = W; c.height = Math.ceil(size * 2);
+  g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, W / 2, c.height / 2);
   const data = g.getImageData(0, 0, c.width, c.height).data;
-  const step = Math.max(2, Math.round(size / 24)), top = H * .29 - c.height / 2;
+  const step = Math.max(2, Math.round(size / 34)), mid = water * .27;
   for (let y = 0; y < c.height; y += step)
     for (let x = 0; x < c.width; x += step)
       if (data[(y * c.width + x) * 4 + 3] > 128)
-        sparks.push({ x: W / 2, y: H * .29, tx: x, ty: top + y, vx: 0, vy: 0, life: 1.9, fade: .006, size: Math.min(2.4, step * .75), color: pick(COLORS) });
+        sparks.push({ x: W / 2, y: mid, tx: x, ty: mid - c.height / 2 + y, life: 2.4, fade: .006, size: Math.min(2.6, step * .8), color: pick(COLORS) });
 }
 
 // Giữ 60 bước mỗi giây để màn hình 120Hz không chạy nhanh gấp đôi
@@ -118,68 +285,74 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (now < next - 2) return;
   next = Math.max(next + 1000 / 60, now);
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = 'rgba(7, 26, 36, .22)';
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#f6ead2';
-  for (const [x, y, r] of stars) { ctx.globalAlpha = .35; ctx.fillRect(x, y, r, r); }
+
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
 
   rockets = rockets.filter(r => {
-    r.x += (r.tx - r.x) * .09; r.y += (r.ty - r.y) * .09;
-    ctx.globalAlpha = 1; ctx.fillStyle = r.color;
-    ctx.fillRect(r.x - 1.5, r.y - 1.5, 3, 6);
+    r.x += (r.tx - r.x) * .07; r.y += (r.ty - r.y) * .07;
+    ctx.fillStyle = r.color; ctx.fillRect(r.x - 1.5, r.y - 1.5, 3, 6);
     if (r.y - r.ty > 8) return true;
     burst(r.x, r.y, r.color);
   });
-
   sparks = sparks.filter(s => {
-    if (s.tx !== undefined) { s.x += (s.tx - s.x) * .09; s.y += (s.ty - s.y) * .09; }
-    else { s.vx *= .975; s.vy = s.vy * .975 + .035; s.x += s.vx; s.y += s.vy; }
+    if (s.tx !== undefined) { s.x += (s.tx - s.x) * .08; s.y += (s.ty - s.y) * .08; }
+    else { s.vx *= .975; s.vy = s.vy * .975 + .025; s.x += s.vx; s.y += s.vy; }
     s.life -= s.fade;
+    const q = s.size || 2.6;
     ctx.globalAlpha = Math.max(0, Math.min(1, s.life)); ctx.fillStyle = s.color;
-    const q = s.size || 2.4;
     ctx.fillRect(s.x - q / 2, s.y - q / 2, q, q);
     return s.life > 0;
   });
+  drawRiver(now);
 }
 
 function celebrate() {
   writeInSky(NAME);
-  if (!calm) for (let i = 0; i < 6; i++) setTimeout(() => launch(rand(W * .1, W * .9), rand(H * .1, H * .45)), 500 + i * 260);
+  if (!calm) for (let i = 0; i < 7; i++) setTimeout(() => launch(rand(W * .1, W * .9), rand(water * .12, water * .6)), 900 + i * 380);
 }
 
-let wasWaiting = Date.now() < NEW_YEAR;
+/* ---------- Lời chúc ---------- */
+let bag = [], lastWish = -9999, last = 0;
+function sayWish(now) {
+  if (now - lastWish < 2500) return;
+  lastWish = now;
+  if (!bag.length) bag = [...WISHES].sort(() => Math.random() - .5);
+  const wish = $('wish');
+  wish.textContent = bag.pop();
+  wish.classList.remove('show'); void wish.offsetWidth; wish.classList.add('show');
+}
+let waiting = Date.now() < NEW_YEAR;
 function tick() {
   const s = Math.ceil((NEW_YEAR - Date.now()) / 1000);
   if (s > 0) {
     const p = n => String(n).padStart(2, '0'), days = Math.floor(s / 86400);
     $('count').textContent = 'Còn ' + (days ? days + ' ngày ' : '') +
-      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(p).join(':') + ' nữa là sang năm mới cùng em';
+      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(p).join(':') + ' là sang năm mới cùng em';
   } else {
-    $('count').textContent = '2027 đến rồi, và người đầu tiên được nghĩ tới là em';
-    if (wasWaiting) { wasWaiting = false; celebrate(); }
+    $('count').textContent = 'Chúc mừng năm mới 2027, người yêu ơi!' +
+      (Date.now() < TRIP ? ' Mai mình đi chơi rồi!' : '');
+    if (waiting) { waiting = false; celebrate(); }
   }
 }
 
-let bag = [];
-$('open').onclick = () => {
-  if (!bag.length) bag = [...WISHES].sort(() => Math.random() - .5);
-  const wish = $('wish');
-  wish.textContent = bag.pop();
-  wish.classList.remove('show'); void wish.offsetWidth; wish.classList.add('show');
-  launch(rand(W * .2, W * .8), rand(H * .12, H * .4));
+sky.onpointerdown = e => { launch(e.clientX, e.clientY); sayWish(e.timeStamp); };
+sky.onpointermove = e => {
+  if (e.buttons && e.timeStamp - last > 150) { last = e.timeStamp; launch(e.clientX, e.clientY); }
 };
 $('show').onclick = celebrate;
-
-let last = 0;
-canvas.onpointerdown = e => launch(e.clientX, e.clientY);
-canvas.onpointermove = e => {
-  if (e.buttons && e.timeStamp - last > 130) { last = e.timeStamp; launch(e.clientX, e.clientY); }
-};
+$('open').onclick = () => $('letter').showModal();
+$('close').onclick = () => $('letter').close();
+$('letter').onclose = celebrate;
 addEventListener('resize', resize);
 
-resize(); tick(); setInterval(tick, 250); requestAnimationFrame(frame);
-setTimeout(celebrate, 600);
+tick(); setInterval(tick, 250); resize(); requestAnimationFrame(frame);
+// Chờ phông chữ (tối đa 2,5 giây) rồi mới viết tên lên trời
+Promise.race([
+  Promise.all([document.fonts.load('40px Pacifico', NAME), document.fonts.load('17px Lora', NAME)]),
+  new Promise(r => setTimeout(r, 2500))
+]).catch(() => {}).then(() => { resize(); setTimeout(celebrate, 400); });
 </script>
 </body>
 </html>
