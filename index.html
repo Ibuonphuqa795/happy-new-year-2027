@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gửi Quỳnh Bếuu, năm mới 2027</title>
+<meta name="description" content="Cả bầu trời pháo hoa này là của em.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; overflow: hidden; background: #071a24; }
+  body { font: 400 17px/1.5 "Bricolage Grotesque", system-ui, sans-serif; color: #f6ead2; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  main {
+    position: fixed; inset: auto 0 0; padding: 0 20px calc(24px + env(safe-area-inset-bottom));
+    display: grid; justify-items: center; gap: 14px; text-align: center; pointer-events: none;
+  }
+  h1 { font-size: clamp(30px, 7vw, 56px); line-height: 1.12; font-weight: 700; text-wrap: balance; }
+  #count { text-wrap: balance; font-variant-numeric: tabular-nums; color: #ffc65c; }
+  #wish { min-height: 3em; max-width: 30em; text-wrap: balance; }
+  #wish.show { animation: rise .5s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  button {
+    pointer-events: auto; font: inherit; font-weight: 700; padding: 12px 22px; cursor: pointer;
+    border: 0; border-radius: 10px; background: #d92f2b; color: #fff3d6;
+  }
+  button + button { background: #17394a; color: #f6ead2; }
+  button:hover { filter: brightness(1.12); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid #ffc65c; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { #wish.show { animation: none; } }
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="Bầu trời đêm, chạm để bắn pháo hoa"></canvas>
+<main>
+  <p id="count"></p>
+  <h1>Quỳnh Bếuu ơi, năm mới vẫn thương em nhất</h1>
+  <p id="wish" aria-live="polite">Cả bầu trời này là của em. Em chạm vào đâu, nơi đó nở một trái tim.</p>
+  <div class="row">
+    <button id="open">Mở lì xì</button>
+    <button id="show">Thắp sáng tên em</button>
+  </div>
+</main>
+
+<script>
+// Sửa lời chúc ở đây
+const NAME = 'Quỳnh Bếuu';
+const WISHES = [
+  'Pháo hoa chỉ sáng vài giây, còn thương em thì sáng cả năm, cả đời.',
+  'Giữa hàng tỉ người đang đếm ngược đêm nay, chỉ muốn đếm cùng một mình em.',
+  'Điều ước năm mới có đúng hai chữ: Quỳnh Bếuu.',
+  'Năm cũ may mắn nhất là gặp được em. Năm mới chỉ xin được giữ em thật lâu.',
+  'Chúc em một năm thật dịu dàng, và mỗi lần em mệt đều có một bờ vai ở ngay cạnh.',
+  'Nếu được chọn lại từ đầu, vẫn chọn đi qua ngần ấy năm tháng để gặp đúng em.',
+  'Mùa xuân của người ta bắt đầu từ tháng Giêng, mùa xuân ở đây bắt đầu khi em cười.',
+  '2027 này, mình cùng nhau đi thêm một vòng quanh mặt trời nữa nhé, Quỳnh Bếuu?'
+];
+const NEW_YEAR = new Date(2027, 0, 1);
+
+const $ = id => document.getElementById(id);
+const canvas = $('sky'), ctx = canvas.getContext('2d');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#ff5d7a', '#ff9eb5', '#ffc65c', '#ff7f5c', '#fff3d6'];
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = list => list[Math.floor(Math.random() * list.length)];
+let W, H, stars = [], rockets = [], sparks = [];
+
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  canvas.width = W * d; canvas.height = H * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.fillStyle = '#071a24'; ctx.fillRect(0, 0, W, H);
+  stars = Array.from({ length: 90 }, () => [rand(0, W), rand(0, H * .65), rand(.4, 1.3)]);
+}
+
+function launch(x, y) {
+  rockets.push({ x: x + rand(-30, 30), y: H, tx: x, ty: y, color: pick(COLORS) });
+}
+
+function burst(x, y, color) {
+  const n = calm ? 30 : 90, power = rand(3, 5.5), second = pick(COLORS);
+  for (let i = 0; i < n; i++) {
+    // Đường cong hình trái tim
+    const a = i / n * Math.PI * 2, v = power * (i % 5 ? 1 : .55) / 15;
+    const hx = 16 * Math.sin(a) ** 3;
+    const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+    sparks.push({ x, y, vx: hx * v, vy: hy * v, life: 1, fade: rand(.011, .02), color: i % 4 ? color : second });
+  }
+  if (sparks.length > 5000) sparks.splice(0, sparks.length - 5000);
+}
+
+// Lấy các điểm ảnh của chữ rồi cho tia lửa bay về đúng vị trí
+function writeInSky(text) {
+  sparks = sparks.filter(s => s.tx === undefined); // xoá tên cũ để không bị chồng
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  const font = '"Bricolage Grotesque", system-ui, sans-serif';
+  g.font = `700 100px ${font}`;
+  const size = Math.min(W * .88 / g.measureText(text).width * 100, H * .26, 200);
+  c.width = W; c.height = Math.ceil(size * 1.6);
+  g.font = `700 ${size}px ${font}`;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(text, W / 2, c.height / 2);
+  const data = g.getImageData(0, 0, c.width, c.height).data;
+  const step = Math.max(2, Math.round(size / 24)), top = H * .29 - c.height / 2;
+  for (let y = 0; y < c.height; y += step)
+    for (let x = 0; x < c.width; x += step)
+      if (data[(y * c.width + x) * 4 + 3] > 128)
+        sparks.push({ x: W / 2, y: H * .29, tx: x, ty: top + y, vx: 0, vy: 0, life: 1.9, fade: .006, size: Math.min(2.4, step * .75), color: pick(COLORS) });
+}
+
+// Giữ 60 bước mỗi giây để màn hình 120Hz không chạy nhanh gấp đôi
+let next = 0;
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (now < next - 2) return;
+  next = Math.max(next + 1000 / 60, now);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = 'rgba(7, 26, 36, .22)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#f6ead2';
+  for (const [x, y, r] of stars) { ctx.globalAlpha = .35; ctx.fillRect(x, y, r, r); }
+
+  rockets = rockets.filter(r => {
+    r.x += (r.tx - r.x) * .09; r.y += (r.ty - r.y) * .09;
+    ctx.globalAlpha = 1; ctx.fillStyle = r.color;
+    ctx.fillRect(r.x - 1.5, r.y - 1.5, 3, 6);
+    if (r.y - r.ty > 8) return true;
+    burst(r.x, r.y, r.color);
+  });
+
+  sparks = sparks.filter(s => {
+    if (s.tx !== undefined) { s.x += (s.tx - s.x) * .09; s.y += (s.ty - s.y) * .09; }
+    else { s.vx *= .975; s.vy = s.vy * .975 + .035; s.x += s.vx; s.y += s.vy; }
+    s.life -= s.fade;
+    ctx.globalAlpha = Math.max(0, Math.min(1, s.life)); ctx.fillStyle = s.color;
+    const q = s.size || 2.4;
+    ctx.fillRect(s.x - q / 2, s.y - q / 2, q, q);
+    return s.life > 0;
+  });
+}
+
+function celebrate() {
+  writeInSky(NAME);
+  if (!calm) for (let i = 0; i < 6; i++) setTimeout(() => launch(rand(W * .1, W * .9), rand(H * .1, H * .45)), 500 + i * 260);
+}
+
+let wasWaiting = Date.now() < NEW_YEAR;
+function tick() {
+  const s = Math.ceil((NEW_YEAR - Date.now()) / 1000);
+  if (s > 0) {
+    const p = n => String(n).padStart(2, '0'), days = Math.floor(s / 86400);
+    $('count').textContent = 'Còn ' + (days ? days + ' ngày ' : '') +
+      [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].map(p).join(':') + ' nữa là sang năm mới cùng em';
+  } else {
+    $('count').textContent = '2027 đến rồi, và người đầu tiên được nghĩ tới là em';
+    if (wasWaiting) { wasWaiting = false; celebrate(); }
+  }
+}
+
+let bag = [];
+$('open').onclick = () => {
+  if (!bag.length) bag = [...WISHES].sort(() => Math.random() - .5);
+  const wish = $('wish');
+  wish.textContent = bag.pop();
+  wish.classList.remove('show'); void wish.offsetWidth; wish.classList.add('show');
+  launch(rand(W * .2, W * .8), rand(H * .12, H * .4));
+};
+$('show').onclick = celebrate;
+
+let last = 0;
+canvas.onpointerdown = e => launch(e.clientX, e.clientY);
+canvas.onpointermove = e => {
+  if (e.buttons && e.timeStamp - last > 130) { last = e.timeStamp; launch(e.clientX, e.clientY); }
+};
+addEventListener('resize', resize);
+
+resize(); tick(); setInterval(tick, 250); requestAnimationFrame(frame);
+setTimeout(celebrate, 600);
+</script>
+</body>
+</html>
