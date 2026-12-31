@@ -42,6 +42,7 @@
   dialog::backdrop { background: #0e0b26b8; }
   dialog[open] { animation: rise .5s ease-out; }
   dialog h2 { font: 400 27px/1.5 Pacifico, Lora, cursive; color: #c92b55; }
+  dialog h2:focus { outline: 0; }
   dialog p { margin-top: 13px; }
   dialog .sign { text-align: right; font-style: italic; }
   dialog button { display: block; margin: 22px auto 0; }
@@ -75,7 +76,7 @@
 </main>
 
 <dialog id="letter" aria-labelledby="hello">
-  <h2 id="hello">Quỳnh Bếuu của anh ơi,</h2>
+  <h2 id="hello" tabindex="-1" autofocus>Quỳnh Bếuu của anh ơi,</h2>
   <p>Anh định viết một lá thư thật ngầu, mà cứ nghĩ tới em là lại ngồi cười một mình, nên thôi, anh viết thật lòng vậy nha.</p>
   <p>Cảm ơn em vì một năm qua đã ở cạnh anh. Cảm ơn em vì những lần cười tít mắt, cả những lần dỗi nữa. Em dỗi cũng dễ thương, nhưng mà em cười thì anh thích hơn nhiều!</p>
   <p>Mùng 2 này tụi mình lại xách ba lô đi chơi nữa rồi. Đi với em bao nhiêu chuyến anh cũng vẫn háo hức như lần đầu. Em cứ lo xinh đẹp với ăn ngon thôi, còn xách đồ, chụp hình, dỗ em lúc đói bụng, để anh lo hết!</p>
@@ -341,7 +342,7 @@ sky.onpointermove = e => {
   if (e.buttons && e.timeStamp - last > 150) { last = e.timeStamp; launch(e.clientX, e.clientY); }
 };
 $('show').onclick = celebrate;
-$('open').onclick = () => $('letter').showModal();
+$('open').onclick = () => { $('letter').showModal(); $('letter').scrollTop = 0; };
 $('close').onclick = () => $('letter').close();
 $('letter').onclose = celebrate;
 addEventListener('resize', resize);
