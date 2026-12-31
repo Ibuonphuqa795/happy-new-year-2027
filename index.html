@@ -13,10 +13,15 @@
   body { font: 400 17px/1.55 Lora, Georgia, serif; color: #ffeedd; }
   canvas { position: fixed; left: 0; top: 0; }
   #sky { touch-action: none; cursor: pointer; }
-  #river, #couple { pointer-events: none; }
-  #couple { position: fixed; left: 50%; width: 132px; margin-left: -66px; overflow: visible; }
+  #river, #front, #couple { pointer-events: none; }
+  #couple { position: fixed; left: 50%; width: 184px; margin-left: -92px; overflow: visible; }
   #love { animation: beat 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
   @keyframes beat { 50% { transform: scale(1.22) translateY(-2px); } }
+  #petals i {
+    position: fixed; top: -14px; width: 9px; height: 7px; border-radius: 80% 10% 80% 30%; background: #ffd447;
+    pointer-events: none; animation: fall linear infinite;
+  }
+  @keyframes fall { to { transform: translate(-26vw, 108vh) rotate(760deg); } }
   main {
     position: fixed; inset: auto 0 0; padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
     display: grid; justify-items: center; gap: 8px; text-align: center; pointer-events: none;
@@ -35,6 +40,10 @@
   button:hover { filter: brightness(1.12); }
   button:active { transform: translateY(1px); }
   button:focus-visible { outline: 3px solid #ffd48a; outline-offset: 3px; }
+  #music {
+    position: fixed; left: 12px; top: calc(12px + env(safe-area-inset-top)); padding: 7px 14px; font-size: 14px;
+    background: #3a2f6bcc; color: #ffeedd;
+  }
   dialog {
     margin: auto; width: min(92vw, 560px); max-height: 86vh; overflow: auto; border: 0; border-radius: 6px;
     padding: 30px 26px; background: #fff4e6; color: #4b2035; box-shadow: 0 20px 70px #0009;
@@ -47,7 +56,7 @@
   dialog .sign { text-align: right; font-style: italic; }
   dialog button { display: block; margin: 22px auto 0; }
   @media (max-width: 480px) { .row { gap: 8px; } .row button { padding: 11px 15px; font-size: 15px; } }
-  @media (prefers-reduced-motion: reduce) { #wish.show, dialog[open], #love { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #wish.show, dialog[open], #love { animation: none; } #petals { display: none; } }
 </style>
 </head>
 <body>
@@ -55,15 +64,35 @@
 <canvas id="sky" aria-label="Sài Gòn về đêm, chạm vào bầu trời để thả một trái tim"></canvas>
 <canvas id="river"></canvas>
 
-<svg id="couple" viewBox="0 0 132 84" aria-hidden="true">
-  <path id="love" d="M66 14c-3-7-13-6-13 2 0 6 8 10 13 15 5-5 13-9 13-15 0-8-10-9-13-2z" fill="#ff5d7a"/>
-  <g fill="#0a0820" stroke="#ff9eb5" stroke-opacity=".5" stroke-width=".8">
-    <path d="M24 84c0-22 6-31 21-32 14 0 21 9 23 32z"/>
-    <path d="M64 84c1-20 7-28 20-28 14 0 20 9 21 28z"/>
-    <circle cx="51" cy="42" r="10.5"/>
-    <path d="M70 47c0-9 5-14 11-13 8 0 12 6 12 14 0 9 3 15 2 25-7 4-17 4-23 0 1-9-2-17-2-26z"/>
+<canvas id="front"></canvas>
+<svg id="couple" viewBox="0 0 200 124" aria-hidden="true">
+  <defs>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5f7fd0"/><stop offset="1" stop-color="#2f3f86"/></linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb0c4"/><stop offset="1" stop-color="#dc5a80"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8a4a4a"/><stop offset="1" stop-color="#4a2238"/></linearGradient>
+  </defs>
+  <path id="love" d="M101 3c-3-6-12-5-12 2 0 6 7 9 12 14 5-5 12-8 12-14 0-7-9-8-12-2z" fill="#ff5d7a"/>
+  <path d="M101 104c-1-26 4-39 23-40 18 0 25 14 25 40z" fill="url(#dress)"/>
+  <path d="M46 104c-1-30 7-43 30-44 24 0 32 14 32 44z" fill="url(#coat)"/>
+  <rect x="70" y="50" width="13" height="13" rx="5" fill="#e9b08f"/>
+  <path d="M60 60c8 6 25 6 33 0l1 6c-9 6-26 6-35 0z" fill="#fff0d8"/>
+  <circle cx="61" cy="42" r="3.6" fill="#f0bd9c"/><circle cx="91.500" cy="42" r="3.600" fill="#f0bd9c"/>
+  <path d="M60 44c-3-15 5-24 17-24 11 0 18 9 15 24-1 6-5 10-9 11-5 1-10 1-14 0-5-1-8-5-9-11z" fill="#2a1b38"/>
+  <path d="M65 30c4-6 11-8 17-5" stroke="#6b5480" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <g transform="rotate(-13 118 60)">
+    <path d="M103 48c0-12 7-18 16-18s16 7 16 18c0 14 5 26 4 42-9 6-28 6-37 0-1-16 1-28 1-42z" fill="url(#hair)"/>
+    <path d="M111 40c-3 14-2 30-3 48M119 36c1 18 1 36 0 55M127 41c3 14 3 30 5 46" stroke="#b06a5c" stroke-opacity=".55" stroke-width="1.300" fill="none"/>
+    <path d="M119 42c-5-6-12-5-12 0s7 5 12 0c5-6 12-5 12 0s-7 5-12 0z" fill="#ffe07a"/><circle cx="119" cy="42" r="2.400" fill="#ffb52e"/>
   </g>
+  <path d="M100 76c12 8 28 11 42 6" stroke="#4a64b4" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <circle cx="146" cy="80" r="5.500" fill="#f0bd9c"/>
+  <g fill="#7a4a5c"><rect x="22" y="88" width="156" height="7" rx="2"/><rect x="22" y="98" width="156" height="7" rx="2"/><rect x="18" y="108" width="164" height="6" rx="2" fill="#94606a"/></g>
+  <path d="M22 88.500h156" stroke="#ffc9a8" stroke-opacity=".7"/>
+  <path d="M32 84v38M168 84v38" stroke="#1a1238" stroke-width="5" stroke-linecap="round"/>
 </svg>
+<div id="petals" aria-hidden="true"></div>
+
+<button id="music" aria-pressed="false">♪ Bật nhạc</button>
 
 <main>
   <p id="count"></p>
@@ -107,152 +136,252 @@ const NEW_YEAR = new Date(2027, 0, 1);
 const TRIP = new Date(2027, 0, 2); // ngày đi du lịch cùng nhau
 
 const $ = id => document.getElementById(id);
-const city = $('city'), sky = $('sky'), river = $('river');
-const cx = city.getContext('2d'), ctx = sky.getContext('2d'), rx = river.getContext('2d');
+const city = $('city'), sky = $('sky'), river = $('river'), front = $('front');
+const cx = city.getContext('2d'), ctx = sky.getContext('2d'), rx = river.getContext('2d'), fx = front.getContext('2d');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLORS = ['#ff5d7a', '#ff9eb5', '#ffd48a', '#ff8f6b', '#fff3d6'];
 const LIGHTS = ['#ffd48a', '#ffe9bd', '#ffb37a', '#ff9eb5'];
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = list => list[Math.floor(Math.random() * list.length)];
-let W, H, D, water, bank, rockets = [], sparks = [], lanterns = [];
+let W, H, D, water, bank, rockets = [], sparks = [], lanterns = [], ripples = [];
 
 /* ---------- Thành phố ---------- */
-function windows(x, y, w, h, chance, gap = 7) {
-  for (let j = y + 6; j < y + h - 4; j += gap)
-    for (let i = x + 4; i < x + w - 4; i += gap - 1)
-      if (Math.random() < chance) {
-        cx.globalAlpha = rand(.35, .95); cx.fillStyle = pick(LIGHTS); cx.fillRect(i, j, 2.4, 3.2);
-      }
+const rect = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const dot = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+const poly = (g, c, ...p) => { g.fillStyle = c; g.beginPath(); p.forEach(q => g.lineTo(...q)); g.closePath(); g.fill(); };
+function glow(g, x, y, r, color) {
+  const f = g.createRadialGradient(x, y, 0, x, y, r);
+  f.addColorStop(0, color); f.addColorStop(1, 'transparent'); rect(g, x - r, y - r, r * 2, r * 2, f);
+}
+function fade(g, y0, y1, ...stops) {
+  const f = g.createLinearGradient(0, y0, 0, y1);
+  stops.forEach((c, i) => f.addColorStop(i / (stops.length - 1), c)); return f;
+}
+function building(x, w, h, top, base, lit) {
+  const y = water - h, kind = Math.random(), wall = fade(cx, y, water, top, base);
+  rect(cx, x, y, w, h, wall);
+  if (kind < .22) { rect(cx, x + w * .18, y - 9, w * .64, 10, top); rect(cx, x + w * .36, y - 17, w * .28, 9, top); }
+  else if (kind < .4) poly(cx, top, [x, y + 1], [x + w, y + 1], [x + w, y - w * .4]);
+  else if (kind < .55) { cx.fillStyle = top; cx.beginPath(); cx.ellipse(x + w / 2, y + 1, w / 2, w * .32, 0, Math.PI, 0); cx.fill(); }
+  else if (kind < .75) { rect(cx, x + w / 2, y - 18, 1.3, 18, top); if (lit) { glow(cx, x + w / 2 + .6, y - 18, 7, 'rgba(255,90,110,.9)'); } }
+  rect(cx, x + w - w * .16, y, w * .16, h, 'rgba(8,5,30,.22)');       // cạnh khuất sáng
+  rect(cx, x, y, 1, h, 'rgba(255,190,200,.16)');
+  if (!lit) return;
+  const tint = pick(LIGHTS), cols = Math.max(2, Math.floor((w - 6) / 7)), gap = (w - 6) / cols;
+  for (let j = y + 7; j < water - 12; j += 8) {
+    const busy = Math.random() < .18 ? .95 : lit;
+    for (let i = 0; i < cols; i++) if (Math.random() < busy) {
+      cx.globalAlpha = rand(.4, 1); rect(cx, x + 3 + i * gap + gap * .2, j, gap * .55, 3.6, tint);
+    }
+  }
   cx.globalAlpha = 1;
 }
-function blocks(min, max, color, chance) {
-  for (let x = -10; x < W; ) {
-    const w = rand(22, 50), h = rand(min, max) * water;
-    cx.fillStyle = color; cx.fillRect(x, water - h, w + 1, h);
-    if (Math.random() < .3) cx.fillRect(x + w / 2, water - h - 12, 1.5, 12);
-    windows(x, water - h, w, h, chance);
-    x += w + rand(-2, 5);
-  }
-}
-function glow(x, y, r, color) {
-  const g = cx.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, color); g.addColorStop(1, 'transparent');
-  cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2);
+function skyline(min, max, w0, w1, top, base, lit) {
+  for (let x = -12; x < W;) { const w = rand(w0, w1); building(x, w, rand(min, max) * water, top, base, lit); x += w + rand(-1, 6); }
 }
 function landmark81(x, h) {
-  const t = h * .05;
-  glow(x, water - h * .8, h * .5, 'rgba(255,190,130,.28)');
-  [[-3, .5], [3, .56], [-2, .67], [2, .73], [-1, .84], [1, .9], [0, 1]].forEach(([i, k]) => {
-    const l = x + i * t - t / 2, top = water - h * k;
-    const g = cx.createLinearGradient(0, top, 0, water);
-    g.addColorStop(0, '#ffe2ad'); g.addColorStop(.1, '#8d5f86'); g.addColorStop(1, '#2b2454');
-    cx.fillStyle = g; cx.fillRect(l, top, t - .8, h * k);
-    cx.fillStyle = 'rgba(255,226,173,.55)';
-    for (let y = top + 6; y < water; y += 5) cx.fillRect(l + 1.5, y, t - 4, 1.2);
+  const t = h * .052;
+  glow(cx, x, water - h * .75, h * .62, 'rgba(255,186,130,.36)');
+  [[-3, .48], [3, .54], [-2, .66], [2, .72], [-1, .84], [1, .9], [0, 1]].forEach(([i, k]) => {
+    const l = x + i * t - t / 2, y = water - h * k;
+    rect(cx, l, y, t - .8, h * k, fade(cx, y, water, '#fff0c9', '#d9947f', '#7b4a7d', '#3a2a63'));
+    rect(cx, l, y, t * .2, h * k, 'rgba(255,255,255,.16)');
+    rect(cx, l + t * .72, y, t * .24, h * k, 'rgba(20,10,50,.28)');
+    for (let q = y + 7; q < water - 3; q += 5) { cx.globalAlpha = rand(.35, .95); rect(cx, l + t * .16, q, t * .6, 1.6, '#ffe6b0'); }
+    cx.globalAlpha = 1; rect(cx, l, y, t - .8, 2.4, '#fffbe8');
   });
-  cx.fillStyle = '#ffe9bd'; cx.fillRect(x - 1, water - h * 1.13, 2, h * .14);
-  glow(x, water - h * 1.13, 12, 'rgba(255,120,140,.95)');
+  poly(cx, '#fff0c9', [x - t * .3, water - h], [x + t * .3, water - h], [x, water - h * 1.15]);
+  glow(cx, x, water - h * 1.15, 14, 'rgba(255,120,140,1)');
 }
 function bitexco(x, h) {
-  const b = h * .13, top = water - h;
-  glow(x, water - h * .7, h * .5, 'rgba(120,170,255,.24)');
-  cx.save(); cx.beginPath();
-  cx.moveTo(x - b * .8, water);
-  cx.bezierCurveTo(x - b * 1.35, water - h * .4, x - b * .9, water - h * .8, x + b * .1, top);
-  cx.bezierCurveTo(x + b * .9, water - h * .75, x + b * 1.3, water - h * .4, x + b * .8, water);
-  cx.closePath();
-  const g = cx.createLinearGradient(x - b, 0, x + b, 0);
-  g.addColorStop(0, '#31407f'); g.addColorStop(.55, '#6f8fd6'); g.addColorStop(1, '#283169');
-  cx.fillStyle = g; cx.fill(); cx.clip();
-  cx.fillStyle = 'rgba(214,232,255,.5)';
-  for (let y = top; y < water; y += 5) cx.fillRect(x - b * 2, y, b * 4, 1.1);
+  const b = h * .125, y0 = water - h;
+  glow(cx, x, water - h * .7, h * .6, 'rgba(120,180,255,.3)');
+  cx.save(); cx.beginPath(); cx.moveTo(x - b * .75, water);
+  cx.bezierCurveTo(x - b * 1.4, water - h * .42, x - b * .95, water - h * .8, x + b * .15, y0);
+  cx.bezierCurveTo(x + b * .85, water - h * .76, x + b * 1.3, water - h * .4, x + b * .8, water); cx.closePath();
+  const f = cx.createLinearGradient(x - b, 0, x + b, 0);
+  [[0, '#2a3a86'], [.3, '#5b84dc'], [.5, '#bfe0ff'], [.62, '#6d97e6'], [1, '#26306f']].forEach(s => f.addColorStop(...s));
+  cx.fillStyle = f; cx.fill(); cx.clip();
+  for (let y = y0; y < water; y += 5) { cx.globalAlpha = rand(.25, .7); rect(cx, x - b * 2, y, b * 4, 1.3, '#eaf5ff'); }
+  cx.globalAlpha = 1; cx.strokeStyle = 'rgba(20,30,90,.45)'; cx.lineWidth = 1.2; cx.beginPath();
+  cx.moveTo(x + b * .15, y0); cx.quadraticCurveTo(x - b * .1, water - h * .5, x + b * .1, water); cx.stroke();
   cx.restore();
-  // Sân đỗ trực thăng
-  cx.fillStyle = '#dfe9ff'; cx.beginPath();
-  cx.ellipse(x + b * 1.05, water - h * .7, b * .85, b * .17, 0, 0, 7); cx.fill();
-  cx.fillStyle = '#4d62a8'; cx.beginPath();
-  cx.ellipse(x + b * 1.05, water - h * .7 + b * .16, b * .62, b * .13, 0, 0, 7); cx.fill();
+  const px = x + b * 1.1, py = water - h * .69;                        // sân đỗ trực thăng
+  poly(cx, '#3c4f98', [px - b * .75, py], [px + b * .7, py], [px - b * .1, py + b * .55], [px - b * .6, py + b * .6]);
+  cx.fillStyle = '#eef5ff'; cx.beginPath(); cx.ellipse(px, py, b * .9, b * .17, 0, 0, 7); cx.fill();
+  glow(cx, px + b * .85, py, 7, 'rgba(255,100,120,.95)');
 }
 function baSonBridge(x, h) {
-  const span = Math.min(W * .24, 230), deck = water - 9, px = x + h * .16, py = water - h;
-  cx.strokeStyle = 'rgba(255,212,138,.6)'; cx.lineWidth = .8;
-  for (let i = 1; i <= 9; i++) {
-    const k = i / 9, sx = x + (px - x) * (1 - k * .08), sy = py + (1 - k) * h * .45;
-    cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x - span * k, deck); cx.stroke();
-    cx.beginPath(); cx.moveTo(sx, sy); cx.lineTo(x + span * k * .7, deck); cx.stroke();
+  const span = Math.min(W * .25, 250), deck = water - 11, px = x + h * .2, py = water - h;
+  glow(cx, x, water - h * .5, h * .7, 'rgba(255,200,140,.22)');
+  cx.lineWidth = .8;
+  for (let i = 1; i <= 12; i++) {
+    const k = i / 12, sy = py + (1 - k) * h * .5, sx = px - (sy - py) / h * h * .2;
+    cx.strokeStyle = `rgba(255,${200 + i * 3},${150 + i * 5},.75)`;
+    cx.beginPath(); cx.moveTo(x - span * k, deck); cx.lineTo(sx, sy); cx.lineTo(x + span * k * .62, deck); cx.stroke();
   }
-  cx.strokeStyle = '#fff0d0'; cx.lineWidth = 3.5; cx.lineCap = 'round';
-  cx.beginPath(); cx.moveTo(x, water); cx.lineTo(px, py); cx.stroke();
-  cx.fillStyle = '#4a3a70'; cx.fillRect(x - span * 1.1, deck, span * 2, 4);
-  cx.fillStyle = '#ffd48a';
-  for (let i = -span * 1.1; i < span * .9; i += 9) cx.fillRect(x + i, deck - 1.5, 2, 2);
+  poly(cx, '#fff3da', [x - 4, water], [x + 4, water], [px + 1.6, py], [px - 1.2, py]);
+  rect(cx, x - span * 1.15, deck, span * 2.05, 4, '#6d4f86');
+  rect(cx, x - span * 1.15, deck, span * 2.05, 1.2, '#ffc98c');
+  for (let i = -span * 1.1; i < span * .88; i += 14) glow(cx, x + i, deck - 2, 5, 'rgba(255,222,150,.95)');
+}
+function benThanh(x, s) {                                              // chợ Bến Thành, s là bề rộng
+  const b = water, h = s * .2;
+  glow(cx, x, b - s * .25, s * .7, 'rgba(255,196,120,.42)');
+  rect(cx, x - s / 2, b - h, s, h, fade(cx, b - h, b, '#ffdf9e', '#d98a5a'));
+  poly(cx, '#8d3d4c', [x - s * .54, b - h], [x + s * .54, b - h], [x + s * .44, b - h * 1.6], [x - s * .44, b - h * 1.6]);
+  for (let i = -4; i <= 4; i++) if (i) {
+    cx.fillStyle = '#6b2f45'; cx.beginPath(); cx.arc(x + i * s * .105, b - h * .42, s * .034, Math.PI, 0);
+    cx.fill(); cx.fillRect(x + i * s * .105 - s * .034, b - h * .42, s * .068, h * .42);
+  }
+  const t = s * .2, y = b - s * .47;
+  rect(cx, x - t / 2, y, t, s * .47, fade(cx, y, b, '#fff0c4', '#e39a62'));
+  rect(cx, x - t * .6, y, t * 1.2, s * .025, '#fff6db');
+  poly(cx, '#8d3d4c', [x - t * .62, y], [x + t * .62, y], [x + t * .3, y - s * .07], [x - t * .3, y - s * .07]);
+  rect(cx, x - t * .2, y - s * .12, t * .4, s * .05, '#fff0c4');
+  poly(cx, '#8d3d4c', [x - t * .3, y - s * .12], [x + t * .3, y - s * .12], [x, y - s * .19]);
+  dot(cx, x, y + s * .12, t * .3, '#fffdf2'); cx.strokeStyle = '#5a2740'; cx.lineWidth = 1;
+  cx.beginPath(); cx.arc(x, y + s * .12, t * .3, 0, 7); cx.moveTo(x, y + s * .12 - t * .2); cx.lineTo(x, y + s * .12); cx.lineTo(x - t * .08, y + s * .12 - t * .13); cx.stroke();
+  cx.fillStyle = '#5a2740'; cx.beginPath(); cx.arc(x, b - s * .1, t * .28, Math.PI, 0); cx.fill(); cx.fillRect(x - t * .28, b - s * .1, t * .56, s * .1);
+}
+function cloud(x, y, s, a) {
+  cx.save(); cx.translate(x, y); cx.scale(1, .2);
+  for (let i = -3; i <= 3; i++) glow(cx, i * s * .3, rand(-40, 40), s * rand(.45, .75), `rgba(255,150,170,${a})`);
+  cx.restore();
 }
 function drawCity() {
-  let g = cx.createLinearGradient(0, 0, 0, water);
-  [[0, '#0e0b2b'], [.45, '#2a1a56'], [.75, '#6b2d6e'], [1, '#e0696b']].forEach(s => g.addColorStop(...s));
-  cx.fillStyle = g; cx.fillRect(0, 0, W, water);
-  for (let i = 0; i < 110; i++) {
-    cx.globalAlpha = rand(.25, .9); cx.fillStyle = '#fff3d6';
-    const r = rand(.6, 1.7); cx.fillRect(rand(0, W), rand(0, water * .6), r, r);
-  }
+  rect(cx, 0, 0, W, water, fade(cx, 0, water, '#0b0b2e', '#1f1650', '#4a2270', '#a53f79', '#ff8f7a'));
+  for (let i = 0; i < 130; i++) { cx.globalAlpha = rand(.25, .95); dot(cx, rand(0, W), rand(0, water * .62), rand(.4, 1.1), '#fff3d6'); }
   cx.globalAlpha = 1;
-  const mx = W * .86, my = Math.max(44, H * .07);
-  glow(mx, my, 90, 'rgba(255,233,189,.4)');
-  cx.fillStyle = '#fff0cf'; cx.beginPath(); cx.arc(mx, my, 19, 0, 7); cx.fill();
+  for (let i = 0; i < 6; i++) {                                        // vài ngôi sao lấp lánh
+    const x = rand(0, W), y = rand(20, water * .45); glow(cx, x, y, 9, 'rgba(255,240,215,.6)');
+    rect(cx, x - 5, y - .4, 10, .8, '#fff'); rect(cx, x - .4, y - 5, .8, 10, '#fff');
+  }
+  const mx = W * .82, my = Math.max(50, H * .075);
+  glow(cx, mx, my, 130, 'rgba(255,225,190,.42)'); dot(cx, mx, my, 23, '#fff3d3');
+  [[-7, -6, 5], [6, 3, 6.5], [-5, 9, 3.4], [8, -10, 3]].forEach(([a, b, r]) => dot(cx, mx + a, my + b, r, 'rgba(226,186,150,.4)'));
+  for (let i = 0; i < W / 130 + 2; i++) cloud(rand(0, W), rand(water * .42, water * .78), rand(70, 150), .13);
 
-  const h = Math.min(water * .56, 380);
-  blocks(.12, .3, '#4a2a66', .12);
-  landmark81(W * .77, h);
-  bitexco(W * .2, h * .8);
-  blocks(.05, .16, '#1d1640', .42);
-  baSonBridge(W * .47, h * .42);
-
-  g = cx.createLinearGradient(0, bank, 0, H);
-  g.addColorStop(0, '#171034'); g.addColorStop(1, '#0a0820');
-  cx.fillStyle = g; cx.fillRect(0, bank, W, H - bank);
-  cx.fillStyle = 'rgba(255,158,181,.45)'; cx.fillRect(0, bank, W, 1);
+  const h = Math.min(water * .6, 410);
+  skyline(.16, .36, 26, 54, '#8a4583', '#d86f80', 0);
+  skyline(.12, .27, 24, 46, '#4d2a74', '#8a4279', .2);
+  landmark81(W * .78, h); bitexco(W * .19, h * .84);
+  skyline(.05, .15, 22, 44, '#2a1c55', '#3d245f', .5);
+  baSonBridge(W * .49, h * .46);
+  benThanh(Math.max(W * .19, 66), Math.min(W * .3, 150));
+  for (let x = -5; x < W; x += rand(8, 15)) dot(cx, x, water - rand(1, 4), rand(4, 7.5), pick(['#1b2147', '#232a52', '#17193d'])); // hàng cây ven sông
+  for (let x = 12; x < W; x += 34) glow(cx, x, water - 5, 9, 'rgba(255,214,140,.95)');
+  rect(cx, 0, water - 2, W, 2, '#ffbf8a');
+  rect(cx, 0, bank, W, H - bank, fade(cx, bank, H, '#2b1b4d', '#150f33', '#0b0922'));
 }
 
+/* ---------- Bờ sông phía gần: lan can, đèn đường, hoa mai ---------- */
+function lamp(x, h) {
+  const y = bank - h;
+  rect(fx, x - 1.8, y, 3.6, h + 6, '#120c2c'); rect(fx, x - 5, bank, 10, 7, '#120c2c');
+  for (const s of [-1, 1]) {
+    fx.strokeStyle = '#120c2c'; fx.lineWidth = 2.4; fx.beginPath(); fx.moveTo(x, y + 16); fx.quadraticCurveTo(x + s * 13, y + 18, x + s * 13, y + 5); fx.stroke();
+    glow(fx, x + s * 13, y, 44, 'rgba(255,205,120,.42)'); dot(fx, x + s * 13, y, 5.5, '#fff1c4');
+  }
+}
+function blossom(x, y, r) {
+  const turn = rand(0, 6);
+  for (let i = 0; i < 5; i++) dot(fx, x + Math.cos(turn + i * 1.257) * r, y + Math.sin(turn + i * 1.257) * r, r * .82, pick(['#ffd447', '#ffe07a', '#ffc928']));
+  dot(fx, x, y, r * .5, '#e8702a');
+}
+function branch(x, y, angle, length, width) {
+  if (length < 9) { blossom(x, y, rand(2.6, 4)); return; }
+  const x2 = x + Math.cos(angle) * length, y2 = y + Math.sin(angle) * length;
+  fx.strokeStyle = '#2c1730'; fx.lineWidth = width; fx.lineCap = 'round';
+  fx.beginPath(); fx.moveTo(x, y); fx.lineTo(x2, y2); fx.stroke();
+  if (Math.random() < .55) blossom(x2 + rand(-4, 4), y2 + rand(-4, 4), rand(2.6, 4.2));
+  branch(x2, y2, angle + rand(-.35, .2), length * .76, width * .7);
+  branch(x2, y2, angle + rand(.3, .75) * (Math.random() < .5 ? -1 : 1), length * .58, width * .55);
+}
+function drawFront() {
+  const gapX = Math.min(W * .84, 520), lh = Math.min(150, (bank - water) * 1.35), first = W / 2 - gapX / 2, posts = [];
+  for (let x = first - gapX; x < W + gapX * 1.1; x += gapX) posts.push(x);
+  for (let i = 0; i + 1 < posts.length; i++) {                         // dây đèn
+    const [a, b] = [posts[i], posts[i + 1]], y = bank - lh + 12, sag = lh * .34;
+    fx.strokeStyle = 'rgba(18,12,44,.9)'; fx.lineWidth = 1.2; fx.beginPath(); fx.moveTo(a, y); fx.quadraticCurveTo((a + b) / 2, y + sag * 2, b, y); fx.stroke();
+    for (let k = .05; k < 1; k += 24 / gapX) {
+      const px = a + (b - a) * k, py = y + 4 * sag * k * (1 - k) + 4, c = pick(['255,200,110', '255,140,160', '255,235,190']);
+      glow(fx, px, py, 11, `rgba(${c},.6)`); dot(fx, px, py, 2.3, `rgb(${c})`);
+    }
+  }
+  const rail = 30;
+  for (let x = W / 2 % 22; x < W; x += 22) rect(fx, x - 1, bank - rail, 2, rail, '#1a1238');
+  rect(fx, 0, bank - rail, W, 3.4, '#1a1238'); rect(fx, 0, bank - rail, W, 1, 'rgba(255,180,170,.6)'); rect(fx, 0, bank - 8, W, 2, '#1a1238');
+  rect(fx, 0, bank - 1, W, 3, '#6a3d72');
+  posts.forEach(x => lamp(x, lh));
+  for (const side of [0, W]) for (let i = 0; i < 26; i++) {            // bụi hoa hai góc
+    const d = rand(0, 46), x = side ? W - d : d, y = bank + 5 - rand(0, 26) * (1 - d / 56);
+    dot(fx, x, y, rand(5, 9), pick(['#1c3350', '#214058', '#182748']));
+    if (i % 2) dot(fx, x + rand(-4, 4), y - rand(0, 5), rand(1.6, 2.8), pick(['#ff9eb5', '#ffd447', '#ff6f8f']));
+  }
+  branch(W + 6, -4, 2.75, Math.min(46, W * .1), 5);
+}
+
+function boat(t, h) {
+  const s = Math.min(1.25, Math.max(.8, W / 700)), len = 92 * s, x = (calm ? W * .3 : (t / 55) % (W + len * 2) - len), y = h * .3 + (calm ? 0 : Math.sin(t / 900));
+  rx.globalAlpha = 1; glow(rx, x + len / 2, y, len * .75, 'rgba(255,190,110,.35)');
+  poly(rx, '#5a2548', [x - 7 * s, y], [x + len + 12 * s, y - 3 * s], [x + len - 2, y + 9 * s], [x + 5 * s, y + 9 * s]);
+  rect(rx, x + 6 * s, y - 9 * s, 72 * s, 9 * s, '#fff0cf'); rect(rx, x + 14 * s, y - 17 * s, 52 * s, 8 * s, '#ffe2b0');
+  rect(rx, x + 10 * s, y - 19 * s, 60 * s, 2.4 * s, '#e8436a'); rect(rx, x + 3 * s, y - 10 * s, 78 * s, 2 * s, '#e8436a');
+  for (let i = 0; i < 8; i++) { rect(rx, x + (10 + i * 8.4) * s, y - 6.5 * s, 5 * s, 4 * s, '#ff9d5c'); if (i < 6) rect(rx, x + (17 + i * 8) * s, y - 14.5 * s, 4.6 * s, 3.6 * s, '#ff9d5c'); }
+  for (let i = 0; i < 5; i++) { rx.globalAlpha = .4 - i * .07; rect(rx, x + 4 * i, y + (11 + i * 4) * s, len - 8 * i, 1.5, '#ffd9a0'); }
+}
 // Sông Sài Gòn: soi ngược thành phố và pháo hoa, cắt lát để tạo gợn sóng
 function drawRiver(t) {
   const h = bank - water, slice = 3, stretch = 2.6;
-  rx.globalAlpha = 1; rx.fillStyle = '#1a1140'; rx.fillRect(0, 0, W, h);
+  rx.globalAlpha = 1; rect(rx, 0, 0, W, h, '#24154d');
   for (let y = 0; y < h; y += slice) {
     const src = water - (y + slice) * stretch;
     if (src < 0) break;
     const dx = calm ? 0 : Math.sin(y * .35 + t / 480) * (1.5 + y * .05);
-    rx.globalAlpha = .72 - y / h * .4;
+    rx.globalAlpha = .8 - y / h * .38;
     for (const c of [city, sky]) rx.drawImage(c, 0, src * D, W * D, slice * stretch * D, dx - 6, y, W + 12, slice);
   }
+  for (const p of ripples) {
+    rx.globalAlpha = .12 + .3 * Math.abs(Math.sin(t / 900 + p.p)); rect(rx, p.x, p.y * h, p.w, 1, '#ffd9c4');
+  }
+  boat(t, h);
   for (const l of lanterns) { // hoa đăng
     if (!calm) l.x += l.v; if (l.x > W + 20) l.x = -20;
-    const y = l.y * h + Math.sin(t / 700 + l.p) * 1.5, g = rx.createRadialGradient(l.x, y, 0, l.x, y, 17);
-    g.addColorStop(0, 'rgba(255,200,120,.85)'); g.addColorStop(1, 'transparent');
-    rx.globalAlpha = 1; rx.fillStyle = g; rx.fillRect(l.x - 17, y - 17, 34, 34);
-    rx.fillStyle = '#ff7d95'; rx.fillRect(l.x - 5, y + 1, 10, 3);
-    rx.fillStyle = '#fff3d6'; rx.fillRect(l.x - 1.5, y - 4, 3, 5);
+    const y = l.y * h + Math.sin(t / 700 + l.p) * 1.5;
+    rx.globalAlpha = 1; glow(rx, l.x, y, 19, 'rgba(255,196,110,.8)');
+    for (const i of [-1, 0, 1]) { rx.fillStyle = i ? '#ff6f8f' : '#ff9eb5'; rx.beginPath(); rx.ellipse(l.x + i * 4, y + 2, 2.6, 4.4, i * .7, 0, 7); rx.fill(); }
+    dot(rx, l.x, y - 2.5, 1.7, '#fffbe0');
   }
 }
 
 function resize() {
-  D = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  D = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
   bank = Math.round(Math.max(H * .4, document.querySelector('main').offsetTop));
-  water = Math.round(bank - Math.max(64, H * .13));
-  for (const [c, g, h] of [[city, cx, H], [sky, ctx, H], [river, rx, bank - water]]) {
+  water = Math.round(bank - Math.max(72, H * .15));
+  for (const [c, g, h] of [[city, cx, H], [sky, ctx, H], [front, fx, H], [river, rx, bank - water]]) {
     c.width = W * D; c.height = h * D; c.style.width = W + 'px'; c.style.height = h + 'px';
     g.setTransform(D, 0, 0, D, 0, 0);
   }
   river.style.top = water + 'px';
-  $('couple').style.top = bank - 82 + 'px';
-  lanterns = Array.from({ length: Math.round(W / 75) + 2 }, () => ({ x: rand(0, W), y: rand(.2, .88), v: rand(.06, .2), p: rand(0, 6) }));
-  drawCity();
+  $('couple').style.top = bank - 99 + 'px';
+  sparks = sparks.filter(s => s.tx === undefined);
+  lanterns = Array.from({ length: Math.round(W / 85) + 2 }, () => ({ x: rand(0, W), y: rand(.45, .9), v: rand(.06, .2), p: rand(0, 6) }));
+  ripples = Array.from({ length: Math.round(W / 9) }, () => ({ x: rand(0, W), y: rand(.02, 1), w: rand(5, 26), p: rand(0, 6) }));
+  drawCity(); drawFront();
 }
 
 /* ---------- Pháo hoa ---------- */
+const SPRITES = Object.fromEntries(COLORS.map(color => {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 24;
+  g.globalAlpha = .38; glow(g, 12, 12, 12, color); g.globalAlpha = 1; dot(g, 12, 12, 4, color); dot(g, 12, 12, 2, '#fffaf0');
+  return [color, c];
+}));
 function launch(x, y) {
   rockets.push({ x: x + rand(-25, 25), y: water, tx: x, ty: Math.min(y, water - 50), color: pick(COLORS) });
 }
 function burst(x, y, color) {
+  ctx.globalAlpha = .4; glow(ctx, x, y, 120, color); ctx.globalAlpha = 1; // chớp sáng
   const n = calm ? 40 : 110, power = rand(3, 5.2), second = pick(COLORS);
   for (let i = 0; i < n; i++) {
     const a = i / n * Math.PI * 2, v = power * (i % 5 ? 1 : .55) / 15;
@@ -272,15 +401,15 @@ function writeInSky(text) {
   g.font = `${size}px ${font}`; g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillText(text, W / 2, c.height / 2);
   const data = g.getImageData(0, 0, c.width, c.height).data;
-  const step = Math.max(2, Math.round(size / 34)), mid = water * .27;
+  const step = Math.max(2.5, size / 27), mid = water * .27;
   for (let y = 0; y < c.height; y += step)
     for (let x = 0; x < c.width; x += step)
-      if (data[(y * c.width + x) * 4 + 3] > 128)
-        sparks.push({ x: W / 2, y: mid, tx: x, ty: mid - c.height / 2 + y, life: 2.4, fade: .006, size: Math.min(2.6, step * .8), color: pick(COLORS) });
+      if (data[((y | 0) * c.width + (x | 0)) * 4 + 3] > 128)
+        sparks.push({ x: W / 2, y: mid, tx: x, ty: mid - c.height / 2 + y, life: 2.4, fade: .006, size: Math.min(5, step * .95), color: pick(COLORS) });
 }
 
 // Giữ 60 bước mỗi giây để màn hình 120Hz không chạy nhanh gấp đôi
-let next = 0;
+let next = 0, odd = false;
 function frame(now) {
   requestAnimationFrame(frame);
   if (now < next - 2) return;
@@ -301,11 +430,11 @@ function frame(now) {
     else { s.vx *= .975; s.vy = s.vy * .975 + .025; s.x += s.vx; s.y += s.vy; }
     s.life -= s.fade;
     const q = s.size || 2.6;
-    ctx.globalAlpha = Math.max(0, Math.min(1, s.life)); ctx.fillStyle = s.color;
-    ctx.fillRect(s.x - q / 2, s.y - q / 2, q, q);
+    ctx.globalAlpha = Math.max(0, Math.min(1, s.life));
+    ctx.drawImage(SPRITES[s.color], s.x - q * 1.6, s.y - q * 1.6, q * 3.2, q * 3.2);
     return s.life > 0;
   });
-  drawRiver(now);
+  if (odd = !odd) drawRiver(now); // sông vẽ 30 hình/giây cho nhẹ máy
 }
 
 function celebrate() {
@@ -345,6 +474,83 @@ $('show').onclick = celebrate;
 $('open').onclick = () => { $('letter').showModal(); $('letter').scrollTop = 0; };
 $('close').onclick = () => $('letter').close();
 $('letter').onclose = celebrate;
+/* ---------- Nhạc: Auld Lang Syne (dân ca, phạm vi công cộng), phối kiểu hộp nhạc ---------- */
+// [nốt, số phách]
+const VERSE = [[77, 1.5], [77, .5], [77, 1], [81, 1], [79, 1.5], [77, .5], [79, 1], [81, 1],
+  [77, 1.5], [77, .5], [81, 1], [84, 1], [86, 3], [86, 1]];
+const ENDING = [[84, 1.5], [81, .5], [81, 1], [77, 1], [79, 1.5], [77, .5], [79, 1], [81, 1],
+  [77, 1.5], [74, .5], [74, 1], [72, 1], [77, 3]];
+const CHORUS = [[84, 1.5], [81, .5], [81, 1], [77, 1], [79, 1.5], [77, .5], [79, 1], [86, 1],
+  [84, 1.5], [81, .5], [81, 1], [84, 1], [86, 3], [86, 1]];
+const TUNE = [[72, 1], ...VERSE, ...ENDING, [86, 1], ...CHORUS, ...ENDING];
+const F = [53, 60, 65, 69], C = [48, 55, 64, 70], B = [46, 53, 62, 65], Dm = [50, 57, 62, 65];
+const HALF_BARS = [F, F, C, C, F, F, B, B, F, Dm, C, C, B, C, F, F]; // mỗi hợp âm 2 phách
+const BEAT = .56, LOOP = 64;
+const SCORE = [];
+TUNE.reduce((t, [n, d]) => {
+  SCORE.push([t, n, .2, 2.4, 0]);
+  if (t >= 33 && d >= 1) SCORE.push([t, n - 12, .07, 2, 0]);          // điệp khúc dày hơn một chút
+  return t + d;
+}, 0);
+for (let i = 0; i < 32; i++) {
+  const c = HALF_BARS[i % 16], t = 1 + i * 2;
+  [0, 1, 2, 3].forEach(k => SCORE.push([t + k * .5, c[k], k ? .055 : .1, 1.6, 0]));
+  c.slice(1).forEach(n => SCORE.push([t, n, .016, 2.1 * BEAT, 1]));    // nền êm
+}
+SCORE.sort((a, b) => a[0] - b[0]);
+let audio, out, timer, step = 0, origin = 0, playing = false;
+
+function note(midi, t, volume, length, soft) {
+  const f = 440 * 2 ** ((midi - 69) / 12);
+  for (const [k, v, l] of soft ? [[1, 1, 1], [1.004, 1, 1]] : [[1, 1, 1], [2, .22, .6], [4, .1, .25], [6.3, .04, .08]]) {
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = soft ? 'triangle' : 'sine'; o.frequency.value = f * k;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.linearRampToValueAtTime(volume * v, t + (soft ? .35 : .005));
+    g.gain.exponentialRampToValueAtTime(.0001, t + length * l + (soft ? .5 : 0));
+    o.connect(g).connect(out); o.start(t); o.stop(t + length * l + .6);
+  }
+}
+function schedule() {
+  for (;;) {
+    const [beat, n, v, l, soft] = SCORE[step % SCORE.length];
+    const t = origin + (Math.floor(step / SCORE.length) * LOOP + beat) * BEAT;
+    if (t > audio.currentTime + 1.5) return;
+    if (t >= audio.currentTime) note(n, t, v, l, soft);
+    step++;
+  }
+}
+function connectRoom() { // tiếng vang nhẹ như trong phòng
+  const n = audio.sampleRate * 2, room = audio.createBuffer(2, n, audio.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = room.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 3; }
+  const reverb = audio.createConvolver(), wet = audio.createGain();
+  reverb.buffer = room; wet.gain.value = .3; out = audio.createGain(); out.gain.value = .9;
+  out.connect(audio.destination); out.connect(reverb).connect(wet).connect(audio.destination);
+}
+function setMusic(on) {
+  if (!audio) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audio = new AC(); connectRoom(); origin = audio.currentTime + .15;
+  }
+  playing = on;
+  clearInterval(timer);
+  if (on) { audio.resume(); if (!timer) origin = audio.currentTime + .15; schedule(); timer = setInterval(schedule, 300); } else audio.suspend();
+  $('music').textContent = on ? '♪ Tắt nhạc' : '♪ Bật nhạc';
+  $('music').setAttribute('aria-pressed', on);
+}
+$('music').onclick = () => setMusic(!playing);
+// Trình duyệt chỉ cho phát nhạc sau lần chạm đầu tiên
+addEventListener('click', e => { if (!audio && e.target !== $('music')) setMusic(true); });
+document.addEventListener('visibilitychange', () => {
+  if (playing) document.hidden ? audio.suspend() : audio.resume();
+});
+
+for (let i = 0; i < 12; i++) { // cánh mai rơi
+  const p = document.createElement('i');
+  p.style.cssText = `left:${rand(5, 125)}vw;animation-duration:${rand(11, 22)}s;animation-delay:${-rand(0, 22)}s;opacity:${rand(.5, .95)}`;
+  $('petals').append(p);
+}
 addEventListener('resize', resize);
 
 tick(); setInterval(tick, 250); resize(); requestAnimationFrame(frame);
